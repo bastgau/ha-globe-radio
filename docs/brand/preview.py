@@ -32,7 +32,8 @@ def build(root: Path) -> Path:
             icon = Image.open(root / name / "icon@2x.png").resize((220, 220), Image.LANCZOS)
             cell.paste(icon, ((CELL_W - 220) // 2, 20), icon)
             wordmark = Image.open(root / name / logo)
-            wordmark = wordmark.resize((int(wordmark.width * 0.45), int(wordmark.height * 0.45)), Image.LANCZOS)
+            ratio = min(0.45, (CELL_W - 80) / wordmark.width)  # shrink wide logos to fit the cell
+            wordmark = wordmark.resize((int(wordmark.width * ratio), int(wordmark.height * ratio)), Image.LANCZOS)
             cell.paste(wordmark, ((CELL_W - wordmark.width) // 2, 270), wordmark)
             sheet.paste(cell, (col * CELL_W, row * CELL_H))
     out = root / "preview.png"
